@@ -51,7 +51,7 @@ in
         # two plain definitions of the same option conflict.
         wiki.personal_mediawiki.enable = lib.mkForce false;
 
-        wm.hyprland.wallpaper = {
+        wm.niri.wallpaper = {
           path = "/tmp/wallpaper.png";
           secondPath = "/tmp/wallpaper-2.png";
         };

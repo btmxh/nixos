@@ -33,11 +33,16 @@
       # Toggle board. Paths and identities for individual apps are set in
       # config.user.nix.
       apps = {
-        wm.hyprland = {
+        # Hyprland is still wired up (modules/nixos/apps/wm/hyprland.nix) but
+        # off; flip `enable` back to true to fall back to it.
+        wm.niri = {
           enable = true;
           wallpaper.enable = true;
         };
-        wm.waybar.enable = true;
+        wm.waybar = {
+          enable = true;
+          compositor = "niri";
+        };
         terminal.ghostty.enable = true;
         launcher.rofi.enable = true;
         screenshot = {

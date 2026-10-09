@@ -6,13 +6,30 @@
   ...
 }:
 let
-  inherit (lib) mkEnableOption mkIf;
+  inherit (lib)
+    mkEnableOption
+    mkIf
+    mkOption
+    types
+    ;
   inherit (config.mine) user;
   cfg = config.mine.apps.wm.waybar;
 in
 {
   options.mine.apps.wm.waybar = {
-    enable = mkEnableOption "Enable Hyprland WM + related utilities";
+    enable = mkEnableOption "Enable waybar";
+    compositor = mkOption {
+      type = types.enum [
+        "hyprland"
+        "niri"
+      ];
+      default = "hyprland";
+      description = ''
+        Which compositor the bar talks to. Waybar's workspaces and window
+        modules are compositor-specific, so the bar needs one config per
+        compositor.
+      '';
+    };
   };
 
   config = mkIf cfg.enable {
@@ -34,7 +51,7 @@ in
               doInstallCheck = false;
             });
       };
-      xdg.configFile."waybar/config.jsonc".source = ./config.jsonc;
+      xdg.configFile."waybar/config.jsonc".source = ./config.${cfg.compositor}.jsonc;
       xdg.configFile."waybar/style.css".source = ./style.css;
     };
   };
