@@ -44,8 +44,12 @@
     }
   },
   "niri/workspaces": {
-    "all-outputs": true,
-    "display-condition": "only-populated",
+    // Niri gives every monitor its own set of workspaces and niri.nix pins
+    // each of the ten to one with open-on-output, so show only the ones that
+    // can actually be focused from this bar, and keep the named-but-empty ones
+    // on it. Under only-populated, Super+6 landed on an invisible workspace.
+    "all-outputs": false,
+    "display-condition": "keep-named",
     "sort-by-id": true,
     "enable-bar-scroll": true,
     "format": "{icon}",

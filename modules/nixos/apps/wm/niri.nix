@@ -193,8 +193,10 @@ let
     (bind "Ctrl+Alt+Delete" "quit")
   ];
 
-  # The Hyprland keybinds, one for one. Left/right move between columns and
-  # up/down move inside the focused column, which is what dwindle did.
+  # The Hyprland keybinds, one for one, with one exception: Hyprland tiled
+  # top-down, so up/down moved inside a window there. Niri tiles sideways,
+  # which frees up up/down for the workspace stack that niri already arranges
+  # vertically.
   hyprlandBinds = [
     # Launchers and window basics
     (bind "Super+Return" ''spawn "${term}"'')
@@ -221,15 +223,24 @@ let
     (bind "Super+Ctrl+J" "focus-window-down")
     (bind "Super+Ctrl+K" "focus-window-up")
 
-    # Vim-style focus and movement
+    # Vim-style focus and movement. Niri stacks workspaces vertically and
+    # columns horizontally, so Super+J/K walk the workspace stack and
+    # Super+Ctrl+J/K stay on the windows inside the focused column.
     (bind "Super+H" "focus-column-left")
     (bind "Super+L" "focus-column-right")
-    (bind "Super+K" "focus-window-up")
-    (bind "Super+J" "focus-window-down")
+    (bind "Super+K" "focus-workspace-up")
+    (bind "Super+J" "focus-workspace-down")
     (bind "Super+Shift+H" "move-column-left")
     (bind "Super+Shift+L" "move-column-right")
     (bind "Super+Shift+K" "move-window-up")
     (bind "Super+Shift+J" "move-window-down")
+
+    # Same walk, but taking the column or the window with you, which beats
+    # naming a number once the stack is what you navigate.
+    (bind "Super+Alt+J" "move-column-to-workspace-down")
+    (bind "Super+Alt+K" "move-column-to-workspace-up")
+    (bind "Super+Alt+Shift+J" "move-window-to-workspace-down")
+    (bind "Super+Alt+Shift+K" "move-window-to-workspace-up")
 
     # Focus the monitor to the side, and move the column across to it
     (bind "Super+Shift+Ctrl+J" "focus-monitor-down")
@@ -346,6 +357,10 @@ let
         // Hyprland gaps_in = gaps_out = 2.
         gaps 2
 
+        // Without this the wallpaper layer rule below has nothing to show
+        // through: the workspace background would paint over the backdrop.
+        background-color "transparent"
+
         // Hyprland's default: a border around the active window, none around the
         // inactive ones.
         focus-ring {
@@ -372,7 +387,10 @@ let
 
     prefer-no-csd
 
-    // Hyprland `decoration.dim_inactive` with `dim_strength = 0.1`.
+    // Closest thing to Hyprland `decoration.dim_inactive` with
+    // `dim_strength = 0.1`. Not the same effect: dim_inactive darkened the
+    // window's own background, opacity fades the whole window, so the
+    // background shows through inactive ones.
     window-rule {
         match is-active=false
         opacity 0.9
@@ -404,6 +422,17 @@ let
             duration-ms 175
             curve "cubic-bezier" 0.05 0.9 0.1 1.05
         }
+    }
+
+    // Niri drags the background layer along with the view while the camera
+    // travels between workspaces, so hyprpaper's wallpaper slides and zooms
+    // on Super+J/K before springing back into place. Moving the surface into
+    // the overview backdrop pins it to the output instead, which keeps the
+    // workspace-switch spring intact. Requires a transparent workspace
+    // background, hence the `background-color` in the layout block above.
+    layer-rule {
+        match namespace="hyprpaper"
+        place-within-backdrop true
     }
 
     // -- Workspaces --------------------------------------------------------------
@@ -448,6 +477,13 @@ in
 
     home-manager.users.${user.name} = {
       xdg.configFile."niri/config.kdl".text = configKdl;
+
+      # niri will not create the screenshot directory itself and the path
+      # above is the only thing naming it, so a bare Print fails silently.
+      # home.file has no mkdir, and tmpfiles creates the parent chain.
+      systemd.user.tmpfiles.rules = [
+        "d %h/Pictures/Screenshots 0755 - - -"
+      ];
 
       # The icon theme, NIXOS_OZONE_WL and hyprpaper are not
       # compositor-specific, so they live in the Hyprland module and in
