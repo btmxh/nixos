@@ -3,6 +3,7 @@
   "position": "top",
   "spacing": 0,
   "modules-left": [
+    "hyprland/workspaces",
     "niri/workspaces",
     "tray",
     "custom/suspend",
@@ -12,7 +13,7 @@
     "custom/power",
     "clock"
   ],
-  "modules-center": ["niri/window"],
+  "modules-center": ["hyprland/window", "niri/window"],
   "modules-right": [
     "network",
     "battery",
@@ -23,9 +24,25 @@
     "memory",
     "cpu"
   ],
-  // Niri workspaces are dynamic, so there is no "persistent-workspaces" here:
-  // the named workspaces from the niri config always exist, and
-  // "only-populated" keeps the bar down to the ones actually in use.
+  "hyprland/workspaces": {
+    "disable-scroll": false,
+    "all-outputs": true,
+    "format": "{icon}",
+    "on-click": "activate",
+    "persistent-workspaces": {
+    "*":[1,2,3,4,5,9,10]
+    },
+    "format-icons":{
+    "1": "",
+    "2": "",
+    "3": "󱚌",
+    "4": "",
+    "5": "󱞁",
+    "9": "",
+    "10": "",
+    "active": "󱓻"
+    }
+  },
   "niri/workspaces": {
     "all-outputs": true,
     "display-condition": "only-populated",

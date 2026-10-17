@@ -324,8 +324,9 @@ let
     // A refresh rate that does not exist is not fatal: niri picks a mode itself.
     ${monitorsText}
 
-    // -- Wallpaper, bar, Discord -------------------------------------------------
-    spawn-at-startup "hyprpaper"
+    // -- Bar and Discord ---------------------------------------------------------
+    // hyprpaper is not spawned here: its systemd unit is WantedBy
+    // graphical-session.target, which niri.service pulls in.
     spawn-at-startup "waybar"
     spawn-at-startup "discord"
 
@@ -420,30 +421,6 @@ in
   options.mine.apps.wm.niri = {
     enable = mkEnableOption "Enable niri WM + related utilities";
     inherit monitors;
-    wallpaper = mkOption {
-      type = types.submodule {
-        options = {
-          enable = mkEnableOption "wallpaper";
-
-          path = mkOption {
-            type = types.str;
-            description = "Path to the wallpaper image";
-          };
-
-          secondPath = mkOption {
-            type = types.str;
-            description = "Path to the wallpaper image for the second monitor";
-          };
-        };
-      };
-
-      default = {
-        enable = false;
-        path = "";
-      };
-
-      description = "Wallpaper configuration";
-    };
   };
 
   config = mkIf cfg.enable {
@@ -472,31 +449,10 @@ in
     home-manager.users.${user.name} = {
       xdg.configFile."niri/config.kdl".text = configKdl;
 
-      gtk.iconTheme = {
-        package = pkgs.adwaita-icon-theme;
-        name = "adwaita-icon-theme";
-      };
-
-      home.sessionVariables.NIXOS_OZONE_WL = "1";
-
-      services = {
-        hyprpaper = mkIf cfg.wallpaper.enable {
-          enable = true;
-          settings = {
-            splash = false;
-            wallpaper = [
-              {
-                monitor = "eDP-1";
-                inherit (cfg.wallpaper) path;
-              }
-              {
-                monitor = "HDMI-A-1";
-                path = cfg.wallpaper.secondPath or cfg.wallpaper.path;
-              }
-            ];
-          };
-        };
-      };
+      # The icon theme, NIXOS_OZONE_WL and hyprpaper are not
+      # compositor-specific, so they live in the Hyprland module and in
+      # modules/nixos/apps/wm/hyprpaper.nix respectively. Repeating them here
+      # would conflict the moment both compositors were enabled together.
     };
 
     environment.systemPackages = with pkgs; [

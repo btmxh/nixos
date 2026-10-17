@@ -143,6 +143,7 @@
           ./modules/nixos/apps/xdg/default.nix
 
           ./modules/nixos/apps/wm/hyprland.nix
+          ./modules/nixos/apps/wm/hyprpaper.nix
           ./modules/nixos/apps/wm/niri.nix
           ./modules/nixos/apps/wm/waybar/default.nix
 

@@ -33,15 +33,13 @@
       # Toggle board. Paths and identities for individual apps are set in
       # config.user.nix.
       apps = {
-        # Hyprland is still wired up (modules/nixos/apps/wm/hyprland.nix) but
-        # off; flip `enable` back to true to fall back to it.
-        wm.niri = {
-          enable = true;
-          wallpaper.enable = true;
-        };
-        wm.waybar = {
-          enable = true;
-          compositor = "niri";
+        # Both compositors stay installed so either session is one login
+        # away. They never run at the same time, so nothing conflicts.
+        wm = {
+          hyprland.enable = true;
+          niri.enable = true;
+          hyprpaper.enable = true;
+          waybar.enable = true;
         };
         terminal.ghostty.enable = true;
         launcher.rofi.enable = true;

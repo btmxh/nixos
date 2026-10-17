@@ -17,59 +17,18 @@ in
 {
   options.mine.apps.wm.hyprland = {
     enable = mkEnableOption "Enable Hyprland WM + related utilities";
-    wallpaper = mkOption {
-      type = types.submodule {
-        options = {
-          enable = mkEnableOption "wallpaper";
-
-          path = mkOption {
-            type = types.str;
-            description = "Path to the wallpaper image";
-          };
-
-          secondPath = mkOption {
-            type = types.str;
-            description = "Path to the wallpaper image for the second monitor";
-          };
-        };
-      };
-
-      default = {
-        enable = false;
-        path = "";
-      };
-
-      description = "Wallpaper configuration";
-    };
   };
 
   config = mkIf cfg.enable {
     home-manager.users.${user.name} = {
-      services = {
-        hyprpaper = mkIf cfg.wallpaper.enable {
-          enable = true;
-          settings = {
-            splash = false;
-            wallpaper = [
-              {
-                monitor = "eDP-1";
-                inherit (cfg.wallpaper) path;
-              }
-              {
-                monitor = "HDMI-A-1";
-                path = cfg.wallpaper.secondPath or cfg.wallpaper.path;
-              }
-            ];
-          };
-        };
-      };
-
-      gtk.iconTheme = {
+      # Compositor-independent, so mkDefault: the niri module can be enabled
+      # alongside this one without either definition winning.
+      gtk.iconTheme = lib.mkDefault {
         package = pkgs.adwaita-icon-theme;
         name = "adwaita-icon-theme";
       };
 
-      home.sessionVariables = {
+      home.sessionVariables = lib.mkDefault {
         WLR_NO_HARDWARE_CURSORS = "1";
         NIXOS_OZONE_WL = "1";
       };
@@ -445,7 +404,9 @@ in
                 "hyprland.start"
                 (mkLuaInline ''
                   function()
-                    hl.exec_cmd("hyprpaper")
+                    -- hyprpaper is not started here: its systemd unit is
+                    -- WantedBy graphical-session.target, which
+                    -- hyprland-session.target links into.
                     hl.exec_cmd("waybar")
                     hl.exec_cmd("discord")
                   end
