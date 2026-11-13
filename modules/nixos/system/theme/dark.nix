@@ -39,5 +39,12 @@ in
       platformTheme = "gnome";
       style = "adwaita-dark";
     };
+
+    # The gnome platform theme hands Qt's colour and file dialogs to GTK3,
+    # which aborts the whole app if its own GSettings schemas are missing.
+    # Qt apps are not wrapped with them, so put them in the session instead.
+    environment.sessionVariables.XDG_DATA_DIRS = [
+      "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
+    ];
   };
 }
