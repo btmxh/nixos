@@ -123,6 +123,7 @@
 
           ./modules/nixos/apps/filemanager/dolphin.nix
           ./modules/nixos/apps/graphics/inkscape.nix
+          ./modules/nixos/apps/graphics/kdenlive.nix
 
           ./modules/nixos/apps/terminal/ghostty.nix
           ./modules/nixos/apps/launcher/rofi.nix

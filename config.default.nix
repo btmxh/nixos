@@ -57,7 +57,10 @@
           sound.enable = true;
         };
         clipboard.wl-clipboard.enable = true;
-        graphics.inkscape.enable = true;
+        graphics = {
+          inkscape.enable = true;
+          kdenlive.enable = true;
+        };
         browser = {
           firefox.enable = true;
           google-chrome.enable = true;
