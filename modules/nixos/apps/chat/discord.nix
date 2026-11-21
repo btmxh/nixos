@@ -17,6 +17,12 @@ in
     home-manager.users.${user.name} = {
       programs.discord = {
         enable = true;
+
+        # home-manager links settings.json into the read-only nix store, and
+        # Discord's settings.save() is a plain writeFile that follows the
+        # symlink: it fails with EROFS and the toggle reverts on every restart.
+        # Anything set here is therefore the only thing that sticks.
+        settings.enableHardwareAcceleration = false;
       };
     };
   };
