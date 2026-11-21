@@ -15,6 +15,22 @@ in
   };
 
   config = mkIf cfg.enable {
+    # mozc 2.30.5544.102 fails to build against Qt 6.12: uic now rejects the
+    # leading "::" in the custom widget class name used by
+    # gui/dictionary_tool/dictionary_tool.ui. Upstream fixed this in commit
+    # 0136c35 (mozc 3.35.6354), which nixpkgs does not carry yet, so patch the
+    # source here until the package is updated.
+    nixpkgs.overlays = [
+      (final: prev: {
+        mozc = prev.mozc.overrideAttrs (old: {
+          postPatch = (old.postPatch or "") + ''
+            substituteInPlace src/gui/dictionary_tool/dictionary_tool.ui \
+              --replace-fail '::mozc::gui::DictionaryContentTableWidget' 'mozc::gui::DictionaryContentTableWidget'
+          '';
+        });
+      })
+    ];
+
     home-manager.users.${user.name} = {
       i18n.inputMethod = {
         enable = true;
