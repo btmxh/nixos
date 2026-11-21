@@ -87,7 +87,10 @@
           udisk2 = true;
         };
         dev = {
-          claude-code.enable = true;
+          claude-code = {
+            enable = true;
+            voice.enable = true;
+          };
           codex.enable = true;
           opencode.enable = true;
           git = {
