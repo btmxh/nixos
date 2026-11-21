@@ -4,7 +4,12 @@
 # Machine-specific values (identity, disks, GPU, file paths) live in
 # config.user.nix, which is not tracked by git. CI substitutes config.ci.nix
 # for it, so the toggles below are what CI actually builds.
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   config = {
     nixpkgs.config.allowUnfree = true;
@@ -143,32 +148,37 @@
       localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
     };
 
-    services.mediamtx = {
-      enable = true;
+    services = {
+      mediamtx = {
+        enable = true;
 
-      settings = {
-        # RTMP ingest
-        rtmp = true;
-        rtmpAddress = ":1935";
+        settings = {
+          # RTMP ingest
+          rtmp = true;
+          rtmpAddress = ":1935";
 
-        # WebRTC playback
-        webrtc = true;
-        webrtcAddress = ":8889";
-        webrtcAdditionalHosts = [ "192.168.0.104" ];
+          # WebRTC playback
+          webrtc = true;
+          webrtcAddress = ":8889";
+          webrtcAdditionalHosts = [ "192.168.0.104" ];
 
-        # Optional HLS
-        hls = false;
+          # Optional HLS
+          hls = false;
 
-        paths = {
-          all = {
-            source = "publisher";
+          paths = {
+            all = {
+              source = "publisher";
+            };
           };
         };
       };
-    };
 
-    # Tailscale: private access to local services from phone etc.
-    services.tailscale.enable = true;
+      # Tailscale: private access to local services from phone etc.
+      tailscale = {
+        enable = true;
+        extraSetFlags = [ "--operator=${config.mine.user.name}" ];
+      };
+    };
     networking = {
       firewall = {
         interfaces.tailscale0.allowedTCPPorts = [
