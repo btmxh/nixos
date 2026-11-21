@@ -97,6 +97,7 @@
           docker = {
             enable = true;
             customPath.enable = true;
+            hostDns.enable = true;
           };
         };
         download.qbittorrent.enable = true;
