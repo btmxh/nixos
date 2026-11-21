@@ -23,9 +23,17 @@ in
     home-manager.users.${user.name} = {
       # Compositor-independent, so mkDefault: the niri module can be enabled
       # alongside this one without either definition winning.
+      #
+      # name is the icon theme's directory, not the package name, and
+      # home-manager writes it into gtk-icon-theme-name verbatim. The package
+      # ships share/icons/Adwaita, so "adwaita-icon-theme" names a directory
+      # that does not exist: GTK falls back to hicolor, which is why only
+      # hicolor tray icons rendered and everything else came out as the
+      # broken-image placeholder. fcitx5's was the visible casualty, since
+      # input-keyboard-symbolic lives only under Adwaita/symbolic/devices/.
       gtk.iconTheme = lib.mkDefault {
         package = pkgs.adwaita-icon-theme;
-        name = "adwaita-icon-theme";
+        name = "Adwaita";
       };
 
       home.sessionVariables = lib.mkDefault {
