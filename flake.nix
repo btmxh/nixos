@@ -94,6 +94,7 @@
           ./modules/nixos/system/networking/networkmanager.nix
 
           ./modules/nixos/system/theme/dark.nix
+          ./modules/nixos/system/graphics/intel.nix
           ./modules/nixos/system/graphics/nvidia.nix
           ./modules/nixos/system/udev/stlink.nix
           ./modules/nixos/system/upower.nix
