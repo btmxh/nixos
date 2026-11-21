@@ -218,10 +218,18 @@
       };
     };
 
-    nix.settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
+    nix = {
+      settings = {
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+        # Hardlink identical store files: as paths are added, plus a periodic
+        # pass to catch anything added before auto-optimise was on.
+        auto-optimise-store = true;
+      };
+      optimise.automatic = true;
+    };
 
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions
