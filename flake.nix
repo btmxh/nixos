@@ -27,6 +27,23 @@
       url = "github:0xc000022070/zen-browser-flake";
     };
 
+    # Typed programs.niri.settings plus build-time config validation. It also
+    # replaces the nixpkgs programs.niri module outright, so the two cannot
+    # both be active.
+    niri = {
+      url = "github:sodiboo/niri-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # The Quickshell desktop shell that replaced waybar, hyprpaper, hyprlock,
+    # mako and rofi. Pinned to /stable rather than master: master is where the
+    # QML is developed and the docs themselves warn it may not build cleanly,
+    # while stable tracks the 1.6 series that the nixpkgs package also carries.
+    dms = {
+      url = "github:AvengeMedia/DankMaterialShell/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     waybar-src = {
       url = "github:Alexays/Waybar/master";
       flake = false;
