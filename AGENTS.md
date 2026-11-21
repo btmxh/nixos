@@ -112,5 +112,6 @@ Run both after touching any `enable` flag or any option's type.
 - **NVIDIA**: `nvidia-container-toolkit` auto-enabled when `system.graphics.nvidia.enable` is set
 - **Steam**: enabled with remote play, dedicated server, and local network game transfer ports open
 - **MediaMTX**: RTMP (1935) + WebRTC (8889/8189) ports open in firewall
+- **DankMaterialShell** is the desktop shell for both sessions: it replaced waybar, hyprpaper, hyprlock, mako and rofi, so those toggles are off. It is not a compositor — niri and hyprland both stay, and each one owns its DMS keybinds (`dms ipc call ...`) in its own module, because DMS's built-in niri presets claim Super+Space/P/M and every XF86 media key this keymap already uses. The DMS module comes from the `dms` flake input pinned to `/stable`; the niri-flake polkit agent is disabled since DMS ships its own.
 - **CI**: `nix build` on every PR/push to master; `update-flake-lock` runs weekly via cron
 - **Git config**: user `btmxh`, default branch `master`

@@ -16,12 +16,25 @@
 
     mine = {
       system = {
-        bluetooth.enable = true;
+        # DMS draws the network and bluetooth panels itself, so the applet tray
+        # icons would be a second copy of the same job in the same session.
+        # Left as toggles rather than dropped from the modules, since a panel
+        # and an applet stop being the same thing if the shell ever stops
+        # covering one of them.
+        bluetooth = {
+          enable = true;
+          applet = false;
+        };
         boot.systemd.enable = true;
         timezone.enable = true;
+        # DMS's battery widget and its control centre battery panel are both
+        # driven from UPower over D-Bus, and neither falls back to sysfs. With
+        # this off the bar silently drops the widget instead of showing a
+        # placeholder, so it is on for every machine, battery or not.
+        upower.enable = true;
         networking.networkmanager = {
           enable = true;
-          applet = true;
+          applet = false;
         };
         theme.dark.enable = true;
         udev.stlink.enable = true;
@@ -40,14 +53,20 @@
       apps = {
         # Both compositors stay installed so either session is one login
         # away. They never run at the same time, so nothing conflicts.
+        #
+        # DankMaterialShell draws the bar, the wallpaper, the lock screen, the
+        # notification centre and the launcher for both of them, so waybar,
+        # hyprpaper, hyprlock, mako and rofi are off. Re-enabling any of them
+        # means two of those doing the same job in the same session.
         wm = {
           hyprland.enable = true;
           niri.enable = true;
-          hyprpaper.enable = true;
-          waybar.enable = true;
+          dankMaterialShell.enable = true;
+          hyprpaper.enable = false;
+          waybar.enable = false;
         };
         terminal.ghostty.enable = true;
-        launcher.rofi.enable = true;
+        launcher.rofi.enable = false;
         screenshot = {
           grimblast.enable = true;
           obs.enable = true;
@@ -58,7 +77,9 @@
           yt-dlp.enable = true;
         };
         notification.mako = {
-          enable = true;
+          enable = false;
+          # Kept for the record: mako's sound setting only means anything if
+          # mako itself is on, and DMS plays its own notification sounds.
           sound.enable = true;
         };
         clipboard.wl-clipboard.enable = true;

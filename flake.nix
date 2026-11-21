@@ -84,6 +84,11 @@
           ./config.default.nix
           (inputs.personal + "/config.user.nix")
           inputs.home-manager.nixosModules.default
+          # Disables the nixpkgs programs.niri module in favour of its own.
+          inputs.niri.nixosModules.niri
+          # NixOS side of DMS: the packages, the systemd user service and the
+          # polkit agent. The keybinds stay in the compositor modules.
+          inputs.dms.nixosModules.dank-material-shell
           ./modules/nixos/system/boot/systemd.nix
           ./modules/nixos/system/locale/default.nix
           ./modules/nixos/system/networking/networkmanager.nix
@@ -91,6 +96,7 @@
           ./modules/nixos/system/theme/dark.nix
           ./modules/nixos/system/graphics/nvidia.nix
           ./modules/nixos/system/udev/stlink.nix
+          ./modules/nixos/system/upower.nix
           ./modules/nixos/system/tablet/otd.nix
           ./modules/nixos/system/security/default.nix
 
@@ -161,6 +167,7 @@
 
           ./modules/nixos/apps/xdg/default.nix
 
+          ./modules/nixos/apps/wm/dank-material-shell.nix
           ./modules/nixos/apps/wm/hyprland.nix
           ./modules/nixos/apps/wm/hyprpaper.nix
           ./modules/nixos/apps/wm/niri.nix

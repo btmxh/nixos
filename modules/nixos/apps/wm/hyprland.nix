@@ -48,6 +48,84 @@ in
           let
             inherit (lib.generators) mkLuaInline;
 
+            # DankMaterialShell, which took the bar, the wallpaper, the lock
+            # screen, the notification centre and the launcher off waybar,
+            # hyprpaper, hyprlock, mako and rofi. Hyprland has no DMS module, so
+            # these are written out by hand as `dms ipc call <target> <action>`,
+            # the same commands and the same shape as the presets in the DMS
+            # repo, and they are the same binds the niri module uses.
+            dmsIpc = target: action: mkLuaInline "hl.dsp.exec_cmd(\"dms ipc call ${target} ${action}\")";
+
+            dmsBinds = [
+              {
+                _args = [
+                  (mkLuaInline "mainMod .. \" + D\"")
+                  (dmsIpc "spotlight" "toggle")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "mainMod .. \" + V\"")
+                  (dmsIpc "clipboard" "toggle")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "mainMod .. \" + N\"")
+                  (dmsIpc "notepad" "toggle")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "mainMod .. \" + CTRL + N\"")
+                  (dmsIpc "notifications" "toggle")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "mainMod .. \" + comma\"")
+                  (dmsIpc "settings" "toggle")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "mainMod .. \" + X\"")
+                  (dmsIpc "powermenu" "toggle")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "mainMod .. \" + A\"")
+                  (dmsIpc "control-center" "toggle")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "mainMod .. \" + ALT + L\"")
+                  (dmsIpc "lock" "lock")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "mainMod .. \" + ALT + N\"")
+                  (dmsIpc "night" "toggle")
+                ];
+              }
+              {
+                _args = [
+                  "CTRL + ALT + M"
+                  (dmsIpc "processlist" "toggle")
+                ];
+              }
+              # Same as the niri overview bind, so both sessions feel alike.
+              {
+                _args = [
+                  (mkLuaInline "mainMod .. \" + O\"")
+                  (dmsIpc "hypr" "toggleOverview")
+                ];
+              }
+            ];
+
             keyboardBinds = [
               # Basic apps
               {
@@ -94,20 +172,8 @@ in
               }
               {
                 _args = [
-                  (mkLuaInline "mainMod .. \" + D\"")
-                  (mkLuaInline "hl.dsp.exec_cmd(dmenu)")
-                ];
-              }
-              {
-                _args = [
                   (mkLuaInline "mainMod .. \" + E\"")
                   (mkLuaInline "hl.dsp.layout(\"togglesplit\")")
-                ];
-              }
-              {
-                _args = [
-                  (mkLuaInline "mainMod .. \" + SHIFT + F\"")
-                  (mkLuaInline "hl.dsp.exec_cmd(\"hyprlock\")")
                 ];
               }
 
@@ -389,7 +455,7 @@ in
               }
             ];
 
-            allBinds = keyboardBinds ++ mouseBinds ++ mediaBinds ++ playerctlBinds;
+            allBinds = keyboardBinds ++ mouseBinds ++ mediaBinds ++ playerctlBinds ++ dmsBinds;
           in
           {
             # Lua local variables
@@ -402,9 +468,6 @@ in
             fm = {
               _var = "dolphin";
             };
-            dmenu = {
-              _var = "rofi -show drun";
-            };
 
             # Autostart
             on = {
@@ -412,10 +475,11 @@ in
                 "hyprland.start"
                 (mkLuaInline ''
                   function()
-                    -- hyprpaper is not started here: its systemd unit is
-                    -- WantedBy graphical-session.target, which
-                    -- hyprland-session.target links into.
-                    hl.exec_cmd("waybar")
+                    -- Nothing else is started here: dms.service is WantedBy
+                    -- graphical-session.target, which hyprland-session.target
+                    -- binds to, and home-manager already exports the
+                    -- environment and starts that target. Discord is the one
+                    -- thing still worth starting by hand.
                     hl.exec_cmd("discord")
                   end
                 '')
@@ -598,7 +662,7 @@ in
       enable = true;
       xwayland.enable = true;
     };
-    programs.hyprlock.enable = true;
+    # No hyprlock: DMS locks on Super+Alt+L, from the dmsBinds list above.
 
     environment.systemPackages = with pkgs; [
       xdg-desktop-portal-gtk
