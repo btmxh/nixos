@@ -26,20 +26,11 @@ in
       enable = true;
       settings.sources = {
         default = [
-          "copilot" # AI suggestions
           "lsp" # Language server completions
           "path" # File path completions
           "snippets" # Code snippets
           "buffer" # Buffer text completions
         ];
-        providers = {
-          copilot = {
-            name = "copilot";
-            module = "blink-copilot";
-            score_offset = 100; # Prioritize copilot suggestions
-            async = true;
-          };
-        };
       };
     };
   };

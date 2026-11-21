@@ -3,7 +3,6 @@
   # Global variables
   globals = {
     mapleader = " "; # Set leader key to space
-    copilot_nes_debounce = 500; # Copilot suggestion debounce in ms
   };
 
   # Color scheme configuration

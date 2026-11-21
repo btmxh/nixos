@@ -40,7 +40,6 @@ in
           ./plugins-ui.nix # UI plugins
           (import ./plugins-lsp.nix { inherit (cfg) lsp; }) # LSP configuration
           ./plugins-treesitter.nix # Treesitter plugins
-          ./plugins-copilot.nix # Copilot AI assistance
           ./keymaps.nix # Keybindings
         ];
 
