@@ -92,6 +92,7 @@
           ./modules/nixos/system/graphics/nvidia.nix
           ./modules/nixos/system/udev/stlink.nix
           ./modules/nixos/system/tablet/otd.nix
+          ./modules/nixos/system/security/default.nix
 
           ./modules/nixos/system/bluetooth/default.nix
           ./modules/nixos/fonts/default.nix
