@@ -41,6 +41,20 @@ in
 
     home-manager.users.${user.name} = mkIf cfg.applet {
       services.network-manager-applet.enable = true;
+
+      # The applet is a GTK app, so a session that reaches
+      # graphical-session.target before the compositor has created its socket
+      # kills it with "cannot open display: :0". Home Manager enables the unit
+      # WantedBy that target, and the target says nothing about a display being
+      # ready, so the applet loses the race on some logins. The unit is
+      # Type=simple with no Restart, so losing it once is permanent for the
+      # session. After niri.service covers the niri session, the restart
+      # covers Hyprland, which has no unit of its own to order against.
+      systemd.user.services.network-manager-applet = {
+        Unit.After = [ "niri.service" ];
+        Service.Restart = "on-failure";
+        Service.RestartSec = "2s";
+      };
     };
   };
 }
