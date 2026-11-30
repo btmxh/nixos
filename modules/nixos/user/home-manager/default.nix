@@ -24,6 +24,8 @@ in
   config = mkIf cfg.enable {
     home-manager = {
       useUserPackages = true;
+      # Preserve existing files when Home Manager takes ownership of them.
+      backupFileExtension = "hm-backup";
       extraSpecialArgs = {
         inherit inputs;
         inherit user;
