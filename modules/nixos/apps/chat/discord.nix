@@ -22,7 +22,12 @@ in
         # Discord's settings.save() is a plain writeFile that follows the
         # symlink: it fails with EROFS and the toggle reverts on every restart.
         # Anything set here is therefore the only thing that sticks.
-        settings.enableHardwareAcceleration = false;
+        settings = {
+          enableHardwareAcceleration = false;
+          # The Nixpkgs launcher otherwise adds this by replacing the
+          # Home Manager symlink with a regular file, breaking activation.
+          SKIP_MODULE_UPDATE = true;
+        };
       };
     };
   };
