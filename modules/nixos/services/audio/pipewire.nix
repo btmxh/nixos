@@ -16,6 +16,8 @@ in
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
+      # Scope JACK's library override to applications launched with pw-jack.
+      pipewire.jack
       pwvucontrol
     ];
     security.rtkit.enable = true;
@@ -24,7 +26,6 @@ in
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
       wireplumber.enable = true;
     };
   };
