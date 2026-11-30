@@ -113,6 +113,7 @@
           udisk2 = true;
         };
         dev = {
+          antigravity.enable = true;
           claude-code = {
             enable = true;
             voice.enable = true;

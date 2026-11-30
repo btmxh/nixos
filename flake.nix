@@ -132,6 +132,7 @@
           ./modules/nixos/apps/games/osu_lazer.nix
           ./modules/nixos/apps/study/anki.nix
 
+          ./modules/nixos/apps/dev/antigravity.nix
           ./modules/nixos/apps/dev/claude-code.nix
           ./modules/nixos/apps/dev/codex.nix
           ./modules/nixos/apps/dev/git.nix
