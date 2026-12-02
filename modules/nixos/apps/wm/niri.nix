@@ -544,10 +544,19 @@ let
       }
     ];
 
-    # Niri dragged the hyprpaper background layer along with the view while the
-    # camera travelled between workspaces, so the wallpaper slid and zoomed on
-    # Super+J/K before springing back into place. DMS paints its own wallpaper
-    # surface and pins it to the output, so that rule is gone with hyprpaper.
+    # Niri draws background-layer surfaces on every workspace, so the wallpaper
+    # slides along with the view on Super+J/K and zooms out in the overview.
+    # The backdrop is the one place that stays still behind all workspaces.
+    # DMS leaves its wallpaper surface on Quickshell's default namespace; its
+    # dms:desktop-input sibling stays out of the backdrop, because niri skips
+    # backdrop surfaces when it hit-tests the desktop right-click menu.
+    layer-rules = [
+      {
+        matches = [ { namespace = "^quickshell$"; } ];
+        place-within-backdrop = true;
+      }
+    ];
+
     environment = environmentConfig;
 
     # Hyprland ran one bezier animation at speed 4. Same curve, roughly the same
