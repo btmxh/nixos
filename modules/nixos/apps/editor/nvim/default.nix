@@ -32,6 +32,10 @@ in
       programs.nixvim = {
         enable = true;
         defaultEditor = mkIf cfg.default true;
+        # nixvim follows the system nixpkgs (see flake.nix); say so explicitly
+        # so it builds neovim and its grammars from the same tree as the system
+        # instead of warning that its pinned default was overridden.
+        nixpkgs.source = inputs.nixpkgs;
 
         # Import all configuration modules
         imports = [
