@@ -85,6 +85,11 @@ in
     denols = enabled;
     ty = enabled;
     ruff = enabled;
+    ocamllsp = {
+      enable = true;
+      package = mkIf skipInstallServers null;
+      config = { };
+    };
 
     neocmake = {
       enable = true;
