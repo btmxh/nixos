@@ -138,6 +138,7 @@
           ./modules/nixos/apps/dev/git.nix
           ./modules/nixos/apps/dev/llama-cpp.nix
           ./modules/nixos/apps/dev/opencode.nix
+          ./modules/nixos/apps/dev/python.nix
           ./modules/nixos/apps/dev/rust.nix
           ./modules/nixos/apps/dev/docker.nix
           # ./modules/nixos/apps/dev/podman.nix
@@ -156,6 +157,7 @@
           ./modules/nixos/apps/screenshot/grimblast.nix
           ./modules/nixos/apps/screenshot/obs.nix
           ./modules/nixos/apps/cli/brightness.nix
+          ./modules/nixos/apps/cli/jq.nix
           ./modules/nixos/apps/cli/media.nix
           ./modules/nixos/apps/cli/yt-dlp.nix
           ./modules/nixos/apps/notification/mako.nix

@@ -73,6 +73,7 @@
         };
         cli = {
           brightness.enable = true;
+          jq.enable = true;
           media.enable = true;
           yt-dlp.enable = true;
         };
@@ -120,6 +121,7 @@
           };
           codex.enable = true;
           opencode.enable = true;
+          python.enable = true;
           git = {
             enable = true;
             defaultBranch = "master";
