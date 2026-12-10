@@ -150,7 +150,10 @@
             bluray.enableAACS = true;
           };
 
-          spotify.enable = true;
+          spotify = {
+            enable = true;
+            soloist.enable = true;
+          };
 
           imv = {
             enable = true;
