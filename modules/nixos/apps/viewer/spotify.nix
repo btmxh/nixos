@@ -88,6 +88,9 @@ in
       };
     };
 
-    networking.firewall.allowedUDPPorts = mkIf soloist.enable [ 5353 ];
+    # mDNS: Spotify apps find Connect devices through it, and pairing a
+    # Soloist (here, or the edge VPS, which is paired from this LAN) needs it.
+    # Open whether or not the service runs on this machine.
+    networking.firewall.allowedUDPPorts = [ 5353 ];
   };
 }

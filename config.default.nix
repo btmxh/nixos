@@ -152,7 +152,9 @@
 
           spotify = {
             enable = true;
-            soloist.enable = true;
+            # The Soloist runs on the edge VPS (musiclib-rs docs/radio.md);
+            # `soloist ctl` here talks to it through SOLOIST_WS.
+            soloist.enable = false;
           };
 
           imv = {
