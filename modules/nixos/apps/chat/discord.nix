@@ -14,21 +14,42 @@ in
   };
 
   config = mkIf cfg.enable {
-    home-manager.users.${user.name} = {
-      programs.discord = {
-        enable = true;
+    home-manager.users.${user.name} =
+      { pkgs, ... }:
+      let
+        inherit (pkgs) discord;
 
-        # home-manager links settings.json into the read-only nix store, and
-        # Discord's settings.save() is a plain writeFile that follows the
-        # symlink: it fails with EROFS and the toggle reverts on every restart.
-        # Anything set here is therefore the only thing that sticks.
-        settings = {
-          enableHardwareAcceleration = false;
-          # The Nixpkgs launcher otherwise adds this by replacing the
-          # Home Manager symlink with a regular file, breaking activation.
-          SKIP_MODULE_UPDATE = true;
+        # Backport Nixpkgs 6199c76f81d2 until our pin includes the updater fix.
+        unwrappedDiscord =
+          (discord.unwrappedDiscord.override { disableUpdates = false; }).overrideAttrs
+            (old: {
+              nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.jq ];
+              installPhase = lib.concatLines (
+                lib.filter (
+                  line: !(lib.hasInfix "-discord-stage-modules " line || lib.hasInfix "exec > /dev/null 2>&1" line)
+                ) (lib.splitString "\n" old.installPhase)
+              );
+              postInstall = old.postInstall + ''
+                buildInfo="$out/opt/Discord/resources/build_info.json"
+                jq --arg root "$out/opt/Discord/modules" \
+                  '. + { disableUpdater: true, localModulesRoot: $root }' \
+                  "$buildInfo" > build_info.json
+                install -m444 build_info.json "$buildInfo"
+              '';
+            });
+      in
+      {
+        programs.discord = {
+          enable = true;
+          package = discord.override { inherit unwrappedDiscord; };
+
+          # Home Manager links settings.json into the read-only Nix store.
+          # Discord cannot persist settings there on its own.
+          settings = {
+            enableHardwareAcceleration = false;
+            SKIP_MODULE_UPDATE = true;
+          };
         };
       };
-    };
   };
 }
