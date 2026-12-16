@@ -109,6 +109,7 @@
           ./modules/nixos/services/audio/pipewire.nix
           ./modules/nixos/services/remap/interception-tools.nix
           ./modules/nixos/services/openssh/default.nix
+          ./modules/nixos/services/cloudflare-warp/default.nix
           ./modules/nixos/services/angrr/default.nix
 
           ./modules/nixos/user/default.nix

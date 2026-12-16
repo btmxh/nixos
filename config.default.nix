@@ -46,6 +46,7 @@
         remap.interception-tools.enable = true;
         openssh.enable = true;
         angrr.enable = true;
+        cloudflare-warp.enable = true;
       };
 
       # Toggle board. Paths and identities for individual apps are set in
