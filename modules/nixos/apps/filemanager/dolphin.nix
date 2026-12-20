@@ -33,6 +33,7 @@ in
       systemPackages = with pkgs; [
         kdePackages.dolphin
         kdePackages.qtsvg
+        kdePackages.ark
       ];
       # Fix Dolphin file associations on non-Plasma desktop environments
       # https://github.com/NixOS/nixpkgs/issues/409986

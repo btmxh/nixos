@@ -146,6 +146,7 @@
           ./modules/nixos/apps/dev/rust.nix
           ./modules/nixos/apps/dev/docker.nix
           ./modules/nixos/apps/dev/t3code.nix
+          ./modules/nixos/apps/dev/unzip.nix
           # ./modules/nixos/apps/dev/podman.nix
 
           ./modules/nixos/apps/download/qbittorrent.nix
