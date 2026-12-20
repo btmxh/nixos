@@ -45,6 +45,7 @@
         audio.pipewire.enable = true;
         remap.interception-tools.enable = true;
         openssh.enable = true;
+        mosh.enable = true;
         angrr.enable = true;
         cloudflare-warp.enable = true;
       };
