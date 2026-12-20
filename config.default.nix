@@ -123,6 +123,10 @@
           };
           codex.enable = true;
           opencode.enable = true;
+          t3code = {
+            enable = true;
+            daemon.enable = true;
+          };
           python.enable = true;
           git = {
             enable = true;

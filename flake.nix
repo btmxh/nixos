@@ -52,10 +52,9 @@
       flake = false;
     };
 
-    llm-agents = {
-      url = "git+https://github.com/numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Intentionally does not follow our nixpkgs so packages hit cache.numtide.com
+    # instead of rebuilding from scratch (e.g. t3code's pnpm/Rust deps).
+    llm-agents.url = "git+https://github.com/numtide/llm-agents.nix";
 
     # Machine-specific config, kept out of git by living in a separate
     # directory. Defaults to the tracked throwing stub so a forgotten
@@ -146,6 +145,7 @@
           ./modules/nixos/apps/dev/python.nix
           ./modules/nixos/apps/dev/rust.nix
           ./modules/nixos/apps/dev/docker.nix
+          ./modules/nixos/apps/dev/t3code.nix
           # ./modules/nixos/apps/dev/podman.nix
 
           ./modules/nixos/apps/download/qbittorrent.nix
