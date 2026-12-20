@@ -228,6 +228,11 @@
       };
     };
 
+    # WARP's tunnel MTU is 1300, and tailscaled's outer WireGuard packets to
+    # peers go through it. The default 1280 inner MTU plus ~80B overhead gets
+    # dropped, stalling TLS handshakes. 1200 fits.
+    systemd.services.tailscaled.environment.TS_DEBUG_MTU = "1200";
+
     nix = {
       settings = {
         experimental-features = [
