@@ -47,6 +47,10 @@ in
     ++ (with pkgs; [
       btop
       fastfetch-unwrapped
+      # Headless PulseAudio null sink (parec) + Opus encoder for streaming
+      # Spotify audio from Soloist through musiclib-edge.
+      pulseaudio
+      ffmpeg-headless
     ]);
 
     etc = {
