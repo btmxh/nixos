@@ -56,6 +56,20 @@
     # instead of rebuilding from scratch (e.g. t3code's pnpm/Rust deps).
     llm-agents.url = "git+https://github.com/numtide/llm-agents.nix";
 
+    # Drives fraude, the Armbian TV box. Does not follow our nixpkgs on purpose:
+    # with its own pin the aarch64 build is always in cache.numtide.com, and the
+    # box never has to compile Rust. home-manager and nixvim have to match that
+    # nixpkgs, hence the second copies.
+    system-manager.url = "github:numtide/system-manager/release-26.11";
+    home-manager-fraude = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "system-manager/nixpkgs";
+    };
+    nixvim-fraude = {
+      url = "github:nix-community/nixvim/nixos-26.11";
+      inputs.nixpkgs.follows = "system-manager/nixpkgs";
+    };
+
     # Machine-specific config, kept out of git by living in a separate
     # directory. Defaults to the tracked throwing stub so a forgotten
     # --override-input fails loudly instead of building the wrong system.
@@ -184,6 +198,28 @@
           ./modules/nixos/apps/wm/waybar/default.nix
 
           ./modules/nixos/apps/wiki/personal_mediawiki.nix
+        ];
+      };
+
+      # Not NixOS: Armbian with system-manager on top. See hosts/fraude/README.md.
+      systemConfigs.fraude = inputs.system-manager.lib.makeSystemConfig {
+        specialArgs.inputs = inputs // {
+          inherit (inputs.system-manager.inputs) nixpkgs;
+          home-manager = inputs.home-manager-fraude;
+          nixvim = inputs.nixvim-fraude;
+        };
+        modules = [
+          ./hosts/fraude
+          (inputs.personal + "/fraude.nix")
+
+          ./modules/nixos/user/default.nix
+          ./modules/nixos/user/home-manager/default.nix
+          ./modules/nixos/apps/shell/bash.nix
+          ./modules/nixos/apps/cli/jq.nix
+          ./modules/nixos/apps/cli/zoxide.nix
+          ./modules/nixos/apps/dev/git.nix
+          ./modules/nixos/apps/dev/unzip.nix
+          ./modules/nixos/apps/editor/nvim/default.nix
         ];
       };
 

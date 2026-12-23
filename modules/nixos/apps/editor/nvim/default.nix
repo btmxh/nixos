@@ -10,6 +10,7 @@ let
   inherit (lib)
     mkEnableOption
     mkIf
+    optionals
     ;
   inherit (config.mine) user;
   cfg = config.mine.apps.editor.nvim;
@@ -19,6 +20,7 @@ in
   options.mine.apps.editor.nvim = {
     enable = mkEnableOption "Enable neovim";
     default = mkEnableOption "Make neovim the default editor";
+    minimal = mkEnableOption "Leave out language servers and treesitter, for small machines";
     lsp = {
       skipInstallServers = mkEnableOption "Skip automatic installation of LSP servers";
     };
@@ -42,8 +44,12 @@ in
           ./globals.nix # Global settings and colorscheme
           ./options.nix # Editor options
           ./plugins-ui.nix # UI plugins
+        ]
+        ++ optionals (!cfg.minimal) [
           (import ./plugins-lsp.nix { inherit (cfg) lsp; }) # LSP configuration
           ./plugins-treesitter.nix # Treesitter plugins
+        ]
+        ++ [
           ./keymaps.nix # Keybindings
         ];
 

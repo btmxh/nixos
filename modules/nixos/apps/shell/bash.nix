@@ -8,6 +8,7 @@ let
   inherit (lib)
     mkEnableOption
     mkIf
+    mkMerge
     mkOption
     types
     ;
@@ -47,40 +48,48 @@ in
   };
 
   config = mkIf cfg.enable {
-    home-manager.users.${user.name} = mkIf user.enable {
-      programs.bash = {
-        enable = true;
-        historyFile = "$HOME/.bash_history";
-        historyFileSize = 10000;
-        historySize = 10000;
-        shellAliases = {
-          q = "exit";
-          v = "nvim";
-          g = "git";
-          ".." = "cd ..";
-          gc = "git clone";
-          cd = mkIf zoxide.enable "z";
-          rebuild = mkIf cfg.rebuild.enable "nixos-rebuild switch ${personalFlag}--flake ${cfg.rebuild.nixosDir}#mine --sudo";
-          rebuild-boot = mkIf cfg.rebuild.enable "nixos-rebuild boot ${personalFlag}--flake ${cfg.rebuild.nixosDir}#mine --sudo";
-          o = "xdg-open";
+    home-manager.users = mkMerge [
+      {
+        ${user.name} = mkIf user.enable {
+          programs.bash = {
+            enable = true;
+            historyFile = "$HOME/.bash_history";
+            historyFileSize = 10000;
+            historySize = 10000;
+            shellAliases = {
+              q = "exit";
+              v = "nvim";
+              g = "git";
+              ".." = "cd ..";
+              gc = "git clone";
+              cd = mkIf zoxide.enable "z";
+              rebuild = mkIf cfg.rebuild.enable "nixos-rebuild switch ${personalFlag}--flake ${cfg.rebuild.nixosDir}#mine --sudo";
+              rebuild-boot = mkIf cfg.rebuild.enable "nixos-rebuild boot ${personalFlag}--flake ${cfg.rebuild.nixosDir}#mine --sudo";
+              rebuild-fraude = mkIf cfg.rebuild.enable "${cfg.rebuild.nixosDir}/hosts/fraude/deploy.sh ${personalFlag}";
+              o = "xdg-open";
+            };
+            bashrcExtra = "eval \"$(zoxide init bash)\"";
+          };
         };
-        bashrcExtra = "eval \"$(zoxide init bash)\"";
-      };
-    };
-
-    home-manager.users.${agentUser.name} = mkIf agentUser.enable {
-      programs.bash = {
-        enable = true;
-        shellAliases = {
-          q = "exit";
-          v = "nvim";
-          g = "git";
-          ".." = "cd ..";
-          gc = "git clone";
-          gp = "git push";
-          gs = "git status";
+      }
+      # The mkIf has to be outside the name: an empty entry still makes home-manager
+      # set up the account, which fails on hosts that do not have it.
+      (mkIf agentUser.enable {
+        ${agentUser.name} = {
+          programs.bash = {
+            enable = true;
+            shellAliases = {
+              q = "exit";
+              v = "nvim";
+              g = "git";
+              ".." = "cd ..";
+              gc = "git clone";
+              gp = "git push";
+              gs = "git status";
+            };
+          };
         };
-      };
-    };
+      })
+    ];
   };
 }
