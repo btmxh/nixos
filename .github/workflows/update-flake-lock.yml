@@ -3,6 +3,7 @@ name: Update Flake Lock
 on:
   schedule:
     - cron: '0 23 * * 0' # Every Sunday at 11:00 PM
+  workflow_dispatch:
 
 jobs:
   update-flake:
@@ -10,6 +11,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Manual runs from another branch must still update master's lock.
+          ref: master
 
       - name: Install Nix
         uses: nixbuild/nix-quick-install-action@master
