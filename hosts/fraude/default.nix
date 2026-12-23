@@ -23,11 +23,15 @@ in
       home-manager.enable = true;
     };
     apps = {
-      cli.comma.enable = true;
-      cli.jq.enable = true;
-      cli.zoxide.enable = true;
-      dev.git.enable = true;
-      dev.zip.enable = true;
+      cli = {
+        comma.enable = true;
+        jq.enable = true;
+        zoxide.enable = true;
+      };
+      dev = {
+        git.enable = true;
+        zip.enable = true;
+      };
       editor.nvim = {
         enable = true;
         default = true;
