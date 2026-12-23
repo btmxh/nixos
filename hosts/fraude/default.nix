@@ -23,6 +23,7 @@ in
       home-manager.enable = true;
     };
     apps = {
+      cli.comma.enable = true;
       cli.jq.enable = true;
       cli.zoxide.enable = true;
       dev.git.enable = true;

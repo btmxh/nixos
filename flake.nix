@@ -56,6 +56,12 @@
     # instead of rebuilding from scratch (e.g. t3code's pnpm/Rust deps).
     llm-agents.url = "git+https://github.com/numtide/llm-agents.nix";
 
+    # Prebuilt package index for comma.
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Drives fraude, the Armbian TV box. Does not follow our nixpkgs on purpose:
     # with its own pin the aarch64 build is always in cache.numtide.com, and the
     # box never has to compile Rust. home-manager and nixvim have to match that
@@ -215,6 +221,7 @@
           ./modules/nixos/user/default.nix
           ./modules/nixos/user/home-manager/default.nix
           ./modules/nixos/apps/shell/bash.nix
+          ./modules/nixos/apps/cli/comma.nix
           ./modules/nixos/apps/cli/jq.nix
           ./modules/nixos/apps/cli/zoxide.nix
           ./modules/nixos/apps/dev/git.nix
