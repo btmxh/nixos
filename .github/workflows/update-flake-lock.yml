@@ -5,6 +5,13 @@ on:
     - cron: '0 23 * * 0' # Every Sunday at 11:00 PM
   workflow_dispatch:
 
+# The built-in token never expires, unlike a personal access token. Creating
+# the PR also needs the repo setting "Allow GitHub Actions to create and
+# approve pull requests"; checks on the PR wait for "Approve workflows to run".
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   update-flake:
     runs-on: ubuntu-latest
@@ -27,7 +34,6 @@ jobs:
       - name: Update flake.lock
         uses: DeterminateSystems/update-flake-lock@main
         with:
-          token: ${{ secrets.GH_TOKEN_FOR_UPDATES }}
           pr-title: "Update flake.lock"
           pr-labels: |
             dependencies
