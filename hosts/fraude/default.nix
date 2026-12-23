@@ -124,6 +124,8 @@ in
       extra-substituters = [ "https://cache.numtide.com" ];
       extra-trusted-public-keys = [
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+        # Local signing key on ep44 for cross-compiled musiclib-edge pushes.
+        "musiclib-edge-ep44:0QUMW5xYXSVYB1R0J/wJqQ8rG40XAj0JZZBHgEnkn/4="
       ];
       auto-optimise-store = true;
       # 2 GB RAM, 4 slow cores
