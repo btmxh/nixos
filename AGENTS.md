@@ -100,18 +100,10 @@ Run both after touching any `enable` flag or any option's type.
 
 ## Key conventions & gotchas
 
-- **`nixpkgs` follows `nixos-unstable`**
-- **Unfree**: globally allowed in `config.user.nix`; per-package `allowUnfreePredicate` for home-manager (currently only `discord`)
-- **stateVersion**: `26.05`
-- **Hostname**: `ep44` (set in `networking.networkmanager.hostname`)
-- **Home-manager** manages user packages (e.g. `home.packages = with pkgs; [ inkscape ]`) — wrap in `home-manager.users.${user.name}`
-- **`main.nix`** recursively auto-imports all `default.nix` under `modules/nixos/`, but `flake.nix` explicitly lists every module anyway — always register new modules in `flake.nix`
+- **Unfree**: allowed system-wide in `config.default.nix`. Home-manager has its own `allowUnfreePredicate` list in the machine config, repeated in `personal-ci/config.user.nix`: add a new unfree home-manager package to both, or one of the two builds fails.
+- **In the machine config, not this repo**: hostname (`ep44`), the swap file and hibernation resume offset, and the rootless Docker data path (`/mnt/cocker/docker`)
+- **`modules/nixos/main.nix`** recursively auto-imports all `default.nix` under `modules/nixos/`, but `flake.nix` explicitly lists every module anyway — always register new modules in `flake.nix`
 - **Hardware config** is in `hosts/mine/`; do not edit `hardware-configuration.nix` directly
-- **Swap file**: 32 GiB at `/swapfile`, hibernation enabled with resume offset
-- **Docker**: rootless, custom data path at `/mnt/cocker/docker`
 - **NVIDIA**: `nvidia-container-toolkit` auto-enabled when `system.graphics.nvidia.enable` is set
-- **Steam**: enabled with remote play, dedicated server, and local network game transfer ports open
-- **MediaMTX**: RTMP (1935) + WebRTC (8889/8189) ports open in firewall
 - **DankMaterialShell** is the desktop shell for both sessions: it replaced waybar, hyprpaper, hyprlock, mako and rofi, so those toggles are off. It is not a compositor — niri and hyprland both stay, and each one owns its DMS keybinds (`dms ipc call ...`) in its own module, because DMS's built-in niri presets claim Super+Space/P/M and every XF86 media key this keymap already uses. The DMS module comes from the `dms` flake input pinned to `/stable`; the niri-flake polkit agent is disabled since DMS ships its own.
 - **CI**: `nix build` on every PR/push to master; `update-flake-lock` runs weekly via cron
-- **Git config**: user `btmxh`, default branch `master`
