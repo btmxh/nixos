@@ -48,6 +48,8 @@
         mosh.enable = true;
         angrr.enable = true;
         cloudflare-warp.enable = true;
+        # Remote desktop from the iPad, through the Moonlight app.
+        sunshine.enable = true;
       };
 
       # Toggle board. Paths and identities for individual apps are set in
