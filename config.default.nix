@@ -211,8 +211,18 @@
       # Tailscale: private access to local services from phone etc.
       tailscale = {
         enable = true;
-        extraSetFlags = [ "--operator=${config.mine.user.name}" ];
+        # Exit node: the phone can route all its traffic through this laptop.
+        # "server" turns on IPv4/IPv6 forwarding.
+        useRoutingFeatures = "server";
+        extraSetFlags = [
+          "--operator=${config.mine.user.name}"
+          "--advertise-exit-node"
+        ];
       };
+
+      # Keep the exit node up with the lid closed while plugged in. On battery
+      # the lid still suspends.
+      logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
     };
     networking = {
       firewall = {
