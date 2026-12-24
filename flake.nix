@@ -132,6 +132,7 @@
           ./modules/nixos/services/mosh/default.nix
           ./modules/nixos/services/cloudflare-warp/default.nix
           ./modules/nixos/services/angrr/default.nix
+          ./modules/nixos/services/external-monitor/default.nix
           ./modules/nixos/services/sunshine/default.nix
 
           ./modules/nixos/user/default.nix
