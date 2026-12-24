@@ -57,6 +57,12 @@ jobs:
           echo "Disk usage after cleanup:"
           df -h
 
+      # Ubuntu blocks unprivileged user namespaces, and Nix then silently turns
+      # its sandbox off. Builds run under a long /nix/var/nix/builds path instead
+      # of /build, which pushes Unix sockets in tests past the 107 byte limit.
+      - name: Allow the Nix sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - name: Install Nix
         uses: nixbuild/nix-quick-install-action@master
 
